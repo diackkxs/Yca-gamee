@@ -1,0 +1,539 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>WHO'S LYING? — True or False</title>
+<style>
+@import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=VT323&display=swap');
+:root{--ink:#10142b;--navy:#171d3c;--cyan:#35e7ff;--pink:#ff4fa3;--yellow:#ffe66d;--purple:#9b6bff;--green:#5cff9d;--red:#ff5c70;--cream:#f7f2df}
+*{box-sizing:border-box;margin:0;padding:0}
+body{min-height:100vh;display:flex;align-items:center;justify-content:center;padding:30px 14px;overflow-x:hidden;position:relative;color:#fff;font-family:'VT323',monospace;font-size:22px;background:radial-gradient(ellipse at 50% 12%,#394b87 0,#171d3c 48%,#090b19 100%)}
+body:before{content:'';position:fixed;inset:0;pointer-events:none;opacity:.17;background:repeating-linear-gradient(0deg,transparent 0 3px,#000 4px 5px);z-index:0}
+body:after{content:'ARCADE • PLAYER 1 • INSERT COIN';position:fixed;top:18px;left:0;width:100%;text-align:center;color:#ffe66d;font:10px 'Press Start 2P',monospace;letter-spacing:3px;opacity:.55;pointer-events:none}
+.bg-stars{position:fixed;inset:0;pointer-events:none;opacity:.5;background-image:radial-gradient(#fff 1.5px,transparent 2px),radial-gradient(#35e7ff 1px,transparent 1.5px);background-size:83px 83px,127px 127px;background-position:12px 17px,54px 61px}
+.glow{position:fixed;width:380px;height:380px;border-radius:50%;filter:blur(95px);opacity:.2;pointer-events:none}
+.glow.one{background:#9b6bff;left:-180px;bottom:-170px}
+.glow.two{background:#ff4fa3;right:-180px;top:10%}
+.container{position:relative;z-index:1;width:min(100%,960px);padding:clamp(22px,4vw,42px);text-align:center;border:10px solid #252b49;border-radius:34px;background:linear-gradient(145deg,#303958,#151a31 55%,#222844);box-shadow:0 0 0 4px #080b19,0 0 0 8px #68718d,0 18px 0 #080b19,0 30px 70px #000b,inset 0 2px 5px #ffffff40;overflow:hidden}
+.container:before{content:'★  RETRO ARCADE  ★';position:relative;display:block;width:fit-content;margin:-5px auto 25px;padding:13px 22px;border:3px solid #ffe66d;border-radius:8px;background:linear-gradient(180deg,#ff5c70,#b51f67);box-shadow:0 5px 0 #68143f,0 0 24px #ff4fa377;color:#fff;font:clamp(9px,1.6vw,12px) 'Press Start 2P',monospace;letter-spacing:1px;text-shadow:2px 2px #6d1745}
+.hidden{display:none!important}
+.eyebrow{display:inline-block;padding:9px 13px;border:2px solid var(--cyan);border-radius:5px;background:#0b1534;color:var(--cyan);font:9px/1.8 'Press Start 2P',monospace;letter-spacing:.5px;box-shadow:0 0 13px #35e7ff44}
+.logo-icon{font-size:clamp(48px,7vw,72px);margin:16px 0 5px;filter:drop-shadow(0 5px 0 #0008);animation:arcadeBob 1s steps(2,end) infinite}
+h1{font:clamp(25px,5vw,43px)/1.5 'Press Start 2P',monospace;letter-spacing:-1px;margin:12px 0;color:#fff;text-shadow:4px 4px 0 #171d3c,0 0 18px #35e7ff66}
+h1 span{color:var(--yellow);text-shadow:4px 4px 0 #8d4b24,0 0 20px #ffe66d55}
+.subtitle{font-size:clamp(21px,3vw,27px);color:#d9e7ff;margin:0 auto 24px}
+.rules,.team-setup,.final-score,.team-pick{max-width:700px;margin:22px auto;padding:22px;border:3px solid #5b668c;border-radius:12px;background:linear-gradient(145deg,#f8f4e8,#e2e7f4);color:#1b2444;box-shadow:0 7px 0 #090d20,inset 0 0 0 4px #fff}
+.rules h2,.team-setup h2,.final-score h2,.team-pick p{color:#5c348e;font:clamp(12px,2vw,16px)/1.8 'Press Start 2P',monospace;margin-bottom:14px}
+.rules-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px 18px}
+.rule{display:flex;align-items:center;gap:10px;text-align:left;font-size:21px;font-weight:bold}
+.rule b{display:grid;place-items:center;flex:0 0 32px;height:32px;border:2px solid #4b3877;background:#ffe66d;color:#39244f;font:10px 'Press Start 2P',monospace}
+button{border:0;cursor:pointer;font:11px/1.8 'Press Start 2P',monospace;transition:transform .12s,filter .12s,box-shadow .12s}
+button:hover:not(:disabled){transform:translateY(-3px);filter:brightness(1.13)}
+button:active:not(:disabled){transform:translateY(2px)}
+button:focus-visible{outline:3px solid #fff;outline-offset:4px}
+.main-btn{padding:16px 25px;border:3px solid #fff;border-radius:7px;color:#fff;background:linear-gradient(#ff648f,#d9276b);box-shadow:0 6px 0 #76183f,0 0 22px #ff4fa355;text-shadow:2px 2px #76183f;font-size:clamp(9px,1.6vw,12px)}
+.main-btn:hover{box-shadow:0 8px 0 #76183f,0 0 28px #ff4fa388}
+.game-top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:14px}
+.game-top h1{font-size:clamp(19px,3.8vw,32px);margin:0}
+.round-pill{padding:10px 12px;border:2px solid var(--yellow);border-radius:5px;background:#10152e;color:var(--yellow);font:9px/1.8 'Press Start 2P',monospace;white-space:nowrap}
+.scoreboard{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:22px 0}
+.team{position:relative;overflow:hidden;padding:17px 12px 14px;border:3px solid #7c86ad;border-radius:9px;background:linear-gradient(145deg,#20294b,#10162e);box-shadow:0 6px 0 #080b18,inset 0 0 18px #ffffff0b;font-weight:bold;text-transform:uppercase}
+.team:before{content:'';position:absolute;inset:0 auto 0 0;width:7px}
+.team1:before{background:var(--cyan);box-shadow:0 0 18px var(--cyan)}
+.team2:before{background:var(--pink);box-shadow:0 0 18px var(--pink)}
+.team1{color:#8cf2ff}
+.team2{color:#ff9acb}
+.team-label{font-size:clamp(17px,2.4vw,22px);overflow-wrap:anywhere}
+.score{display:block;margin-top:8px;color:#fff;font:clamp(25px,5vw,39px) 'Press Start 2P',monospace;text-shadow:0 0 15px #35e7ff66}
+.progress{height:14px;margin:18px 0 12px;border:2px solid #8490b8;border-radius:3px;background:#090e22;overflow:hidden}
+.progress-bar{height:100%;width:0;background:repeating-linear-gradient(90deg,#5cff9d 0 17px,#24b879 17px 22px);transition:width .4s}
+.question-info{margin:18px 0 12px;color:var(--yellow);font:9px/1.8 'Press Start 2P',monospace}
+.question-box{min-height:165px;padding:28px 22px;display:flex;align-items:center;justify-content:center;border:4px solid #8c96bd;border-radius:10px;background:linear-gradient(145deg,#fffdf2,#e8efff);color:#1b2444;box-shadow:inset 0 0 0 5px #d7ddf2,0 7px 0 #080b19;margin:18px 0}
+.question{font-size:clamp(24px,4vw,34px);font-weight:bold;line-height:1.35;max-width:720px}
+.answers{display:grid;grid-template-columns:1fr 1fr;gap:15px;margin:20px 0}
+.answer-btn{padding:18px 12px;border:3px solid #fff;border-radius:7px;color:#fff;font-size:clamp(12px,2vw,17px);box-shadow:0 6px 0 #080b19;text-shadow:2px 2px #0006}
+.true-btn{background:linear-gradient(#4bdc91,#138b5d)}
+.false-btn{background:linear-gradient(#ff7185,#c92d52)}
+.answer-btn:disabled{opacity:.48;cursor:not-allowed;transform:none}
+.feedback{min-height:55px;margin:16px 0;color:var(--yellow);font-size:clamp(21px,3vw,27px);font-weight:bold;line-height:1.35;text-shadow:0 2px 10px #000}
+.feedback small{display:block;margin-top:5px;color:#d9e7ff;font-size:18px;text-shadow:none}
+.team-setup{max-width:560px;background:linear-gradient(145deg,#222b4d,#12182f);border-color:#6b779f;color:#fff}
+.team-setup h2{color:var(--yellow)}
+.team-setup .setup-subtitle{color:#d9e7ff;margin-bottom:17px}
+.team-input-group{text-align:left;margin:15px 0}
+.team-input-group label{display:block;margin-bottom:7px;color:#d9e7ff;font-weight:bold}
+.team-name-input{width:100%;padding:13px 15px;border:3px solid #8c96bd;border-radius:6px;background:#f8f4e8;color:#1b2444;font:24px 'VT323',monospace;outline:none}
+.team-name-input:focus{border-color:var(--cyan);box-shadow:0 0 0 4px #35e7ff33}
+.setup-error{min-height:24px;margin:8px 0 12px;color:#ffe66d;font-weight:bold}
+.team-pick{background:#151c37;border-color:#6b779f;color:#fff}
+.team-pick p{color:var(--yellow)}
+.team-pick button{padding:13px 18px;border-radius:6px;margin:5px}
+.team-one-btn{background:#b9f5ff;color:#12455c;box-shadow:0 4px 0 #35a9c5}
+.team-two-btn{background:#ffd0e5;color:#7c204a;box-shadow:0 4px 0 #d74d89}
+.next-btn{display:none;margin:18px auto 0}
+.final-score{max-width:570px;background:linear-gradient(145deg,#f8f4e8,#e2e7f4)}
+.final-score p{margin:13px;font-size:24px;font-weight:bold;color:#1b2444}
+.winner{font-size:clamp(20px,4vw,30px)!important;color:#a72b67!important;margin-top:20px!important;text-shadow:2px 2px #ffe66d}
+.end-trophy{font-size:72px;animation:arcadeBob .8s steps(2,end) infinite;filter:drop-shadow(0 6px 0 #0008)}
+@keyframes arcadeBob{0%,100%{transform:translateY(0)}50%{transform:translateY(-5px)}}
+@media(max-width:600px){
+body{padding:16px 9px}
+.container{padding:22px 14px;border-width:7px;border-radius:22px}
+.container:before{font-size:8px;padding:10px 12px}
+.rules{padding:17px 13px}
+.rules-grid{grid-template-columns:1fr;gap:8px}
+.rule{font-size:19px}
+.game-top{align-items:flex-start;flex-direction:column}
+.scoreboard{gap:9px}
+.team{padding:13px 8px}
+.question-box{min-height:145px;padding:22px 14px}
+.answers{gap:10px}
+.answer-btn{padding:16px 7px}
+.team-pick button{width:100%;margin:6px 0}
+}
+@media(prefers-reduced-motion:reduce){
+*,*:before,*:after{animation:none!important;transition:none!important}
+}
+</style>
+</head>
+
+<body>
+<div class="bg-stars"></div>
+<div class="glow one"></div>
+<div class="glow two"></div>
+
+<main class="container">
+
+<section id="startScreen">
+  <div class="eyebrow">✦ THE ULTIMATE CLASSROOM CHALLENGE ✦</div>
+  <div class="logo-icon">🤥</div>
+  <h1>WHO'S <span>LYING?</span></h1>
+  <p class="subtitle">TRUE OR FALSE? Find the lie!</p>
+
+  <div class="rules">
+    <h2>🎮 HOW TO PLAY</h2>
+    <div class="rules-grid">
+      <div class="rule"><b>01</b> 👥 Divide into two teams.</div>
+      <div class="rule"><b>02</b> 👀 Read the sentence carefully.</div>
+      <div class="rule"><b>03</b> 📢 Shout TRUE or FALSE!</div>
+      <div class="rule"><b>04</b> ⏱️ You have 3 seconds to answer.</div>
+      <div class="rule"><b>05</b> ⭐ Get points for correct answers.</div>
+      <div class="rule"><b>06</b> 🏆 Find the lies and win bonus points!</div>
+    </div>
+  </div>
+
+  <button class="main-btn" onclick="startGame()">LET'S PLAY! 🚀</button>
+</section>
+
+<section id="teamSetupScreen" class="hidden">
+  <div class="eyebrow">✦ GET YOUR TEAM READY ✦</div>
+  <div class="logo-icon">👥</div>
+  <h1>NAME YOUR <span>TEAMS!</span></h1>
+  <p class="subtitle">Choose a name for each team before the challenge begins.</p>
+
+  <div class="team-setup">
+    <div id="team1Entry">
+      <h2>🔵 TEAM 1 — YOUR TURN!</h2>
+      <p class="setup-subtitle">Choose your team name and press OK.</p>
+      <div class="team-input-group">
+        <label for="teamNameInput1">TEAM 1 NAME</label>
+        <input class="team-name-input" id="teamNameInput1" type="text" maxlength="22" placeholder="Enter Team 1 name" autocomplete="off">
+      </div>
+      <p class="setup-error" id="setupError1" aria-live="polite"></p>
+      <button class="main-btn" onclick="confirmTeam1()">OK ✓</button>
+    </div>
+
+    <div id="team2Entry" class="hidden">
+      <h2>🔴 TEAM 2 — YOUR TURN!</h2>
+      <p class="setup-subtitle">Now it's your turn! Choose your team name.</p>
+      <div class="team-input-group">
+        <label for="teamNameInput2">TEAM 2 NAME</label>
+        <input class="team-name-input" id="teamNameInput2" type="text" maxlength="22" placeholder="Enter Team 2 name" autocomplete="off">
+      </div>
+      <p class="setup-error" id="setupError2" aria-live="polite"></p>
+      <button class="main-btn" onclick="confirmTeam2()">OK ✓</button>
+    </div>
+    <p id="teamConfirmMessage" class="setup-subtitle" aria-live="polite"></p>
+  </div>
+</section>
+
+<section id="gameScreen" class="hidden">
+  <div class="game-top">
+    <h1>WHO'S <span>LYING?</span> 🤥</h1>
+    <div class="round-pill">⚡ GAME ON</div>
+  </div>
+
+  <div class="scoreboard">
+    <div class="team team1">
+      <div class="team-label" id="teamLabel1">🔵 TEAM 1</div>
+      <span class="score" id="score1">0</span>
+    </div>
+    <div class="team team2">
+      <div class="team-label" id="teamLabel2">🔴 TEAM 2</div>
+      <span class="score" id="score2">0</span>
+    </div>
+  </div>
+
+  <div class="progress">
+    <div class="progress-bar" id="progressBar"></div>
+  </div>
+  <p class="question-info" id="questionInfo"></p>
+  <div class="question-box">
+    <div class="question" id="questionText"></div>
+  </div>
+
+  <div class="answers">
+    <button class="answer-btn true-btn" onclick="checkAnswer(true)">TRUE ✓</button>
+    <button class="answer-btn false-btn" onclick="checkAnswer(false)">FALSE ✗</button>
+  </div>
+
+  <div class="feedback" id="feedback" aria-live="polite"></div>
+
+  <div class="team-pick hidden" id="teamPick">
+    <p>🏆 WHICH TEAM GETS THE POINT?</p>
+    <button class="team-one-btn" id="awardTeam1" onclick="awardPoint(1)">🔵 TEAM 1</button>
+    <button class="team-two-btn" id="awardTeam2" onclick="awardPoint(2)">🔴 TEAM 2</button>
+  </div>
+
+  <button class="main-btn next-btn" id="nextBtn" onclick="nextQuestion()">NEXT QUESTION ➜</button>
+</section>
+
+<section id="endScreen" class="hidden">
+  <div class="end-trophy">🏆</div>
+  <div class="eyebrow">✦ CHALLENGE COMPLETED ✦</div>
+  <h1>GAME <span>OVER!</span></h1>
+  <p class="subtitle">Amazing work, everyone!</p>
+
+  <div class="final-score">
+    <h2>🏆 FINAL SCORES</h2>
+    <p>🔵 <span id="finalTeamName1">TEAM 1</span>: <strong id="final1">0</strong></p>
+    <p>🔴 <span id="finalTeamName2">TEAM 2</span>: <strong id="final2">0</strong></p>
+    <h2 class="winner" id="winner"></h2>
+  </div>
+
+  <p class="subtitle">You're all brilliant! 🌟</p>
+  <button class="main-btn" onclick="restartGame()">PLAY AGAIN 🔄</button>
+</section>
+
+</main>
+
+<script>
+// SOUND EFFECTS
+let audioContext;
+
+// Retro 8-bit sounds are generated in the browser; no extra sound files needed.
+// Optional crowd applause file can be added as cheer.mp3 beside index.html.
+const applause = new Audio("cheer.mp3");
+applause.preload = "auto";
+applause.volume = 0.85;
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+    if (!AudioContextClass) return null;
+    audioContext = new AudioContextClass();
+  }
+  if (audioContext.state === 'suspended') {
+    audioContext.resume();
+  }
+  return audioContext;
+}
+
+function playTone(ctx, frequency, start, duration, wave='sine', volume=0.12, endFrequency=null) {
+  const oscillator = ctx.createOscillator();
+  const gain = ctx.createGain();
+  oscillator.type = wave;
+  oscillator.frequency.setValueAtTime(frequency,start);
+
+  if (endFrequency !== null) {
+    oscillator.frequency.exponentialRampToValueAtTime(endFrequency,start+duration);
+  }
+
+  gain.gain.setValueAtTime(0.0001,start);
+  gain.gain.exponentialRampToValueAtTime(volume,start+0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001,start+duration);
+  oscillator.connect(gain);
+  gain.connect(ctx.destination);
+  oscillator.start(start);
+  oscillator.stop(start+duration+0.03);
+}
+
+function playSound(type) {
+  const ctx = getAudioContext();
+  if (!ctx) return;
+  const now = ctx.currentTime + 0.025;
+
+  if (type === 'confirm') {
+    playTone(ctx, 988, now, 0.10, 'square', 0.075);
+    playTone(ctx, 1318, now + 0.10, 0.16, 'square', 0.07);
+  }
+  else if (type === 'start') {
+    [523,659,784,1047].forEach((f,i) => playTone(ctx,f,now+i*0.105,0.13,'square',0.055));
+    playTone(ctx,784,now+0.43,0.22,'triangle',0.06);
+  }
+  else if (type === 'correct') {
+    playTone(ctx,988,now,0.09,'square',0.07);
+    playTone(ctx,1318,now+0.09,0.16,'square',0.07);
+  }
+  else if (type === 'wrong') {
+    playTone(ctx,330,now,0.13,'square',0.06,247);
+    playTone(ctx,220,now+0.14,0.20,'square',0.06,165);
+  }
+  else if (type === 'win') {
+    [523,659,784,1047,784,1047,1318].forEach((f,i) => {
+      playTone(ctx,f,now+i*0.13,0.15,'square',0.06);
+    });
+    playTone(ctx,1047,now+0.92,0.42,'triangle',0.07);
+    applause.pause();
+    applause.currentTime = 0;
+    applause.play().catch(() => {});
+  }
+}
+
+// QUESTIONS
+const questions = [
+  {text:"Exam rule: You should cheat.",answer:false},
+  {text:"I'm tired. I will sleep.",answer:true},
+  {text:"My alarm rings. I have to wake up.",answer:true},
+  {text:"Look at the sun! It might snow.",answer:false},
+  {text:"I have a ticket. I am going to watch a movie.",answer:true},
+  {text:"You have a headache. You must drink acid.",answer:false},
+  {text:"Phone rings! I will answer it.",answer:true},
+  {text:"It is a school rule. Students have to wear uniforms.",answer:true},
+  {text:"I am going to eat 20 burgers tonight.",answer:false},
+  {text:"You look tired. You should sleep early.",answer:true},
+  {text:"Maybe it rains later. I might take an umbrella.",answer:true},
+  {text:"Red light! Drivers must stop.",answer:true}
+];
+
+// PRAISE MESSAGES
+const praise = [
+  "Amazing! 🎉",
+  "Brilliant! 🌟",
+  "Well done! 👏",
+  "Excellent! 💜",
+  "Fantastic! 🚀",
+  "You're awesome! 🥳",
+  "Great job! ⭐",
+  "Super! 🎊",
+  "Perfect! 💫",
+  "Wonderful! 🏆"
+];
+
+// GAME VARIABLES
+let currentQuestion = 0;
+let score1 = 0;
+let score2 = 0;
+let answered = false;
+let teamName1 = "TEAM 1";
+let teamName2 = "TEAM 2";
+
+// START GAME
+function startGame() {
+  document.getElementById("startScreen").classList.add("hidden");
+  document.getElementById("teamSetupScreen").classList.remove("hidden");
+  document.getElementById("teamNameInput1").value = "";
+  document.getElementById("teamNameInput2").value = "";
+  document.getElementById("setupError1").textContent = "";
+  document.getElementById("setupError2").textContent = "";
+  document.getElementById("teamConfirmMessage").textContent = "";
+  document.getElementById("team1Entry").classList.remove("hidden");
+  document.getElementById("team2Entry").classList.add("hidden");
+  document.getElementById("teamNameInput1").focus();
+}
+
+// PLAY THE TEAM CONFIRMATION SOUND, THEN CONTINUE
+function playTeamConfirmationSound(nextStep) {
+  playSound("confirm");
+  window.setTimeout(nextStep, 360);
+}
+
+// TEAM 1 PRESSES OK
+function confirmTeam1() {
+  const name = document.getElementById("teamNameInput1").value.trim();
+  const error = document.getElementById("setupError1");
+
+  if (!name) {
+    error.textContent = "Please enter your team name first! ✍️";
+    return;
+  }
+
+  teamName1 = name;
+  error.textContent = "";
+  document.getElementById("teamConfirmMessage").textContent =
+    teamName1 + " is ready! 🔵";
+
+  playTeamConfirmationSound(() => {
+    document.getElementById("team1Entry").classList.add("hidden");
+    document.getElementById("teamConfirmMessage").textContent = "";
+    document.getElementById("team2Entry").classList.remove("hidden");
+    document.getElementById("teamNameInput2").focus();
+  });
+}
+
+// TEAM 2 PRESSES OK
+function confirmTeam2() {
+  const name = document.getElementById("teamNameInput2").value.trim();
+  const error = document.getElementById("setupError2");
+
+  if (!name) {
+    error.textContent = "Please enter your team name first! ✍️";
+    return;
+  }
+
+  if (name.toLowerCase() === teamName1.toLowerCase()) {
+    error.textContent = "Please choose a different name from Team 1! 😊";
+    return;
+  }
+
+  teamName2 = name;
+  error.textContent = "";
+  document.getElementById("teamConfirmMessage").textContent =
+    teamName2 + " is ready! 🔴";
+
+  playTeamConfirmationSound(() => {
+    document.getElementById("teamConfirmMessage").textContent = "";
+    startActualGame();
+  });
+}
+
+// START THE NORMAL GAME AFTER BOTH TEAMS CONFIRM
+function startActualGame() {
+  document.getElementById("teamLabel1").textContent = "🔵 " + teamName1;
+  document.getElementById("teamLabel2").textContent = "🔴 " + teamName2;
+  document.getElementById("awardTeam1").textContent = "🔵 " + teamName1;
+  document.getElementById("awardTeam2").textContent = "🔴 " + teamName2;
+  document.getElementById("finalTeamName1").textContent = teamName1;
+  document.getElementById("finalTeamName2").textContent = teamName2;
+
+  playSound("start");
+  document.getElementById("teamSetupScreen").classList.add("hidden");
+  document.getElementById("gameScreen").classList.remove("hidden");
+  loadQuestion();
+}
+
+// LOAD QUESTION
+function loadQuestion() {
+  answered = false;
+  const q = questions[currentQuestion];
+  document.getElementById("questionText").textContent = q.text;
+  document.getElementById("questionInfo").textContent =
+    "QUESTION " + (currentQuestion+1) + " / " + questions.length;
+  document.getElementById("progressBar").style.width =
+    (currentQuestion/questions.length*100) + "%";
+  document.getElementById("feedback").innerHTML = "";
+  document.getElementById("teamPick").classList.add("hidden");
+  document.getElementById("nextBtn").style.display = "none";
+
+  document.querySelectorAll(".answer-btn").forEach(btn => {
+    btn.disabled = false;
+  });
+}
+
+// CHECK ANSWER
+function checkAnswer(choice) {
+  if (answered) return;
+  const correct = questions[currentQuestion].answer;
+  const feedback = document.getElementById("feedback");
+
+  if (choice === correct) {
+    answered = true;
+    playSound("correct");
+    const message = praise[Math.floor(Math.random()*praise.length)];
+
+    if (correct === false) {
+      feedback.innerHTML =
+        message + "<small>Bonus point! You found the lie! 🎯</small>";
+    } else {
+      feedback.innerHTML = message;
+    }
+
+    document.getElementById("teamPick").classList.remove("hidden");
+    document.querySelectorAll(".answer-btn").forEach(btn => {
+      btn.disabled = true;
+    });
+  } else {
+    playSound("wrong");
+    feedback.innerHTML =
+      "Try again! 😢<small>Think carefully and try once more!</small>";
+  }
+}
+
+// AWARD POINTS
+function awardPoint(team) {
+  if (document.getElementById("teamPick").classList.contains("hidden")) return;
+
+  if (team === 1) {
+    score1++;
+  } else {
+    score2++;
+  }
+
+  // Extra point for finding a false sentence
+  if (questions[currentQuestion].answer === false) {
+    if (team === 1) {
+      score1++;
+    } else {
+      score2++;
+    }
+  }
+
+  document.getElementById("score1").textContent = score1;
+  document.getElementById("score2").textContent = score2;
+  document.getElementById("teamPick").classList.add("hidden");
+  document.getElementById("nextBtn").style.display = "block";
+}
+
+// NEXT QUESTION
+function nextQuestion() {
+  currentQuestion++;
+  if (currentQuestion < questions.length) {
+    loadQuestion();
+  } else {
+    showResults();
+  }
+}
+
+// RESULTS
+function showResults() {
+  document.getElementById("gameScreen").classList.add("hidden");
+  document.getElementById("endScreen").classList.remove("hidden");
+  document.getElementById("final1").textContent = score1;
+  document.getElementById("final2").textContent = score2;
+
+  let result;
+  if (score1 > score2) {
+    result = "🔵 " + teamName1 + " WINS! 🎉";
+  } else if (score2 > score1) {
+    result = "🔴 " + teamName2 + " WINS! 🎉";
+  } else {
+    result = "🤝 IT'S A TIE!";
+  }
+
+  document.getElementById("winner").textContent = result;
+  playSound("win");
+}
+
+// RESTART GAME
+function restartGame() {
+  currentQuestion = 0;
+  score1 = 0;
+  score2 = 0;
+  answered = false;
+  teamName1 = "TEAM 1";
+  teamName2 = "TEAM 2";
+
+  applause.pause();
+  applause.currentTime = 0;
+
+  document.getElementById("score1").textContent = 0;
+  document.getElementById("score2").textContent = 0;
+  document.getElementById("endScreen").classList.add("hidden");
+  document.getElementById("teamSetupScreen").classList.add("hidden");
+  document.getElementById("startScreen").classList.remove("hidden");
+}
+</script>
+</body>
+</html>
